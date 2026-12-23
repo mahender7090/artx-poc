@@ -22,7 +22,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const ROOT = path.resolve(__dirname, '..', '..');
-const OWNER = 'vijaykumarcolruyt';
+const OWNER = 'mahender7090';
 const REPO = 'artx-poc';
 const REMOTE_URL = `https://github.com/${OWNER}/${REPO}.git`;
 const BASE = 'main';
