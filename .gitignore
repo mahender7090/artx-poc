@@ -2,8 +2,3 @@ node_modules/
 .claude/settings.local.json
 .DS_Store
 Thumbs.db
-
-# Separate code repos, cloned into this folder by the session-start hook (see .claude/hooks/repos.json)
-/bff/
-/backend/
-/mobile-app/

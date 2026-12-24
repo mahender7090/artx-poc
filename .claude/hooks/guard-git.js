@@ -18,11 +18,9 @@ function tokenize(s) {
   return out;
 }
 
-const real = (p) => { try { return fs.realpathSync(p); } catch { return path.resolve(p); } };
 const exists = (p) => { try { return fs.statSync(p).isDirectory(); } catch { return false; } };
 
 function check(cmd, startCwd) {
-  const codeRepos = (L.CFG.codeRepos || []).map((r) => r.name);
   let cur = startCwd;
 
   // Each command of a chained line (&&, ||, ;, |, newline) is looked at on its own.
@@ -70,7 +68,7 @@ function check(cmd, startCwd) {
       }
       for (const p of L.PROTECTED) {
         if (args.some((a) => a === p || a.endsWith(`:${p}`) || a === `refs/heads/${p}`)) {
-          block(`pushing to '${p}' is not allowed. Work on your epic branch; the pull request is opened automatically.`);
+          block(`pushing to '${p}' is not allowed. Work on your epic branch; the pull request is opened automatically when the session ends.`);
         }
       }
     }
@@ -81,20 +79,6 @@ function check(cmd, startCwd) {
     if (sub === 'clean' && flag(/^-[a-zA-Z]*f/)) block('"git clean -f" would delete files and is not allowed. Ask the user.');
     if (sub === 'checkout' && (args.includes('--') || args.includes('.'))) block('discarding changes with checkout is not allowed. Ask the user.');
     if (sub === 'restore' && !flag(/^--staged$/)) block('"git restore" would discard changes and is not allowed. Ask the user.');
-
-    // 4. Generic repo: never add the separate code repos.
-    if (sub === 'add') {
-      let top = L.git(dir, ['rev-parse', '--show-toplevel']).out;
-      top = top ? real(top) : '';
-      if (top && top === real(L.ROOT)) {
-        if (flag(/^(-f|--force)$/)) block("'git add --force' is not allowed in the generic repo (it would add the gitignored code repos).");
-        for (const r of codeRepos) {
-          if (args.some((a) => new RegExp(`^(\\./)?${r}(/.*)?$`).test(a))) {
-            block(`'${r}' is its own repo and is gitignored here. Commit inside '${r}/' instead, never add it to the generic repo.`);
-          }
-        }
-      }
-    }
   }
 }
 

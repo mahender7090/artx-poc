@@ -1,56 +1,43 @@
 #!/usr/bin/env node
 /*
- * SessionStart hook: bring the generic repo and every code repo up to date (fast-forward only).
+ * SessionStart hook: bring the repo up to date (fast-forward only) and catch up on any work
+ * that was saved locally but not shared because the last session ended abruptly.
  * Always exits 0. What it prints becomes the agent's context, so problems are reported, not hidden.
  */
 'use strict';
 const L = require('./lib');
+const { share } = require('./share');
 
-function syncRepo(r) {
+function syncRepo() {
   const lines = [];
   let warn = false;
-  const W = (t) => { lines.push(`WARNING ${r.name}: ${t}`); warn = true; };
+  const W = (t) => { lines.push(`WARNING ${t}`); warn = true; };
 
-  if (!L.isRepo(r.dir)) {
-    if (!r.url) {
-      if (!r.optional) lines.push(`NOTE    ${r.name}: no URL configured in .claude/hooks/repos.json, skipped`);
-      return { lines, warn };
-    }
-    const c = L.git(L.ROOT, ['clone', r.url, r.dir], { auth: true });
-    if (!c.ok) W(`not cloned and cloning failed (${c.err.split('\n').pop()})`);
-    else lines.push(`OK      ${r.name}: cloned`);
-    return { lines, warn };
-  }
-
-  const branch = L.branchOf(r.dir);
+  const branch = L.branchOf();
   if (!branch) { W('detached HEAD, not pulled'); return { lines, warn }; }
 
-  const fetched = L.git(r.dir, ['fetch', 'origin'], { auth: true });
+  const fetched = L.git(L.ROOT, ['fetch', 'origin'], { auth: true });
   if (!fetched.ok) { W(`cannot reach GitHub (${fetched.err.split('\n')[0]}); working from the local copy`); return { lines, warn }; }
 
-  const hasUpstream = L.git(r.dir, ['rev-parse', '--abbrev-ref', '@{u}']).ok;
-  if (!hasUpstream) {
-    lines.push(`OK      ${r.name} (${branch}): no upstream yet, nothing to pull`);
+  if (!L.git(L.ROOT, ['rev-parse', '--abbrev-ref', '@{u}']).ok) {
+    lines.push(`OK      ${branch}: no upstream yet, nothing to pull`);
   } else {
-    const p = L.git(r.dir, ['pull', '--ff-only'], { auth: true });
+    const p = L.git(L.ROOT, ['pull', '--ff-only'], { auth: true });
     if (!p.ok) W(`(${branch}) pull failed: ${p.err.split('\n').pop()}`);
-    else lines.push(`OK      ${r.name} (${branch}): ${/Already up to date/i.test(p.out) ? 'up to date' : 'updated to latest'}`);
+    else lines.push(`OK      ${branch}: ${/Already up to date/i.test(p.out) ? 'up to date' : 'updated to latest'}`);
   }
 
-  if (!L.isProtected(branch) && L.hasRef(r.dir, `origin/${L.BASE}`)) {
-    const behind = L.count(r.dir, `HEAD..origin/${L.BASE}`);
-    if (behind > 0) {
-      const cmd = `node .claude/hooks/workspace.js update${r.generic ? '' : ` ${r.name}`}`;
-      lines.push(`NOTE    ${r.name} (${branch}): ${behind} commit(s) behind ${L.BASE}; run "${cmd}" before the pull request`);
-    }
+  if (!L.isProtected(branch) && L.hasRef(`origin/${L.BASE}`)) {
+    const behind = L.count(`HEAD..origin/${L.BASE}`);
+    if (behind > 0) lines.push(`NOTE    ${branch}: ${behind} commit(s) behind ${L.BASE}; run "node .claude/hooks/workspace.js update" before the pull request`);
   }
   return { lines, warn };
 }
 
-function main() {
+async function main() {
   if (L.OFF) return;
 
-  const problem = L.ensureGeneric();
+  const problem = L.ensureRepo();
   if (problem) {
     L.emitContext(
       `ARTX workspace: ${problem}. Tell the user in plain language that sharing with the team is not working yet and to contact the facilitator. ` +
@@ -59,16 +46,20 @@ function main() {
     return;
   }
 
+  const { name, role } = L.identity();
   const report = ['Session start sync (hook):'];
-  let warn = false;
-  for (const r of L.repos()) {
-    const res = syncRepo(r);
-    report.push(...res.lines);
-    warn = warn || res.warn;
+  const notes = [];
+
+  // Catch up on work left over from a session that ended without sharing.
+  if (name && L.TOKEN && L.epicOf(L.branchOf())) {
+    const caught = await share();
+    if (caught) report.push(`CATCH-UP ${caught}`);
   }
 
-  const notes = [];
-  if (warn) notes.push('Tell the user about every WARNING line before doing anything else. Do not start work on stale or missing code.');
+  const res = syncRepo();
+  report.push(...res.lines);
+
+  if (res.warn) notes.push('Tell the user about every WARNING line before doing anything else. Do not start work on stale code.');
   if (!L.TOKEN) {
     notes.push(
       'ARTX_GITHUB_TOKEN is NOT set, so work cannot be shared yet. At a natural moment tell the user in plain language: ' +
@@ -76,8 +67,6 @@ function main() {
       'Never ask them to paste the key into this chat or into any file.'
     );
   }
-
-  const { name, role } = L.identity();
   if (!name) {
     notes.push(
       'This person is not registered yet. Before anything else ask for their full name and role (Product Owner, Solution Architect, IT Architect, Analyst, UX Designer, Developer, ...), ' +
@@ -88,16 +77,16 @@ function main() {
   }
 
   notes.push(
-    'BEFORE changing any file: every repo you will change must be on an epic branch (epic/<id>). Ask the user which epic (id like E12-store-finder; ' +
-    'use E0-<topic> for shared workspace files such as AGENTS.md, hooks or _bmad), then run: node .claude/hooks/workspace.js epic <id> [repo ...]. ' +
-    'No repo names = the generic repo (planning work in initiative-store/). Developers list the code repos they will change, for example: epic E12-S3-search bff backend. ' +
-    'Saving, pushing and the pull request are automatic when you finish each reply. Never mention git to non-technical users unless something fails.'
+    'BEFORE changing any file, make sure you are on an epic branch (epic/<id>). Ask the user which epic (id like E12-store-finder; ' +
+    'use E0-<topic> for shared workspace files such as AGENTS.md, hooks or _bmad), then run: node .claude/hooks/workspace.js epic <id>. ' +
+    'Work is committed locally after every reply. It is shared with the team (pushed, pull request opened) when the session ends, ' +
+    'so when the user says they are done, run "node .claude/hooks/workspace.js share" and tell them it is saved and shared. ' +
+    'Never mention git to non-technical users unless something fails.'
   );
 
   L.emitContext(`${report.join('\n')}\n${notes.join('\n')}`);
 }
 
-try { main(); } catch (e) {
+main().catch((e) => {
   L.emitContext(`ARTX workspace sync failed unexpectedly (${L.redact(e.message)}). Tell the user to contact the facilitator; continue helping with their work.`);
-}
-process.exit(0);
+}).finally(() => process.exit(0));

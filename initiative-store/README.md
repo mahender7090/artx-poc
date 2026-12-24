@@ -14,6 +14,6 @@ BMad is configured (`_bmad/custom/config.toml`) to write all its output here, so
 BMad creates the structure as people work (`program-*/`, `initiative-*/`, `epic-*/`, `backlog/`). Do not reorganise it by hand.
 
 ## Rules
-- **Code and tests do not go here.** They live in the separate code repos (`bff/`, `backend/`, `mobile-app/`), which are cloned next to this folder and gitignored in this repo.
-- Work on an epic branch (`epic/<id>`); saving, pushing and the pull request are automatic. See `AGENTS.md`.
+- **Code and tests do not go here.** This is a single (mono) repo: code and tests live in the component folders at the repo root (`bff/`, `backend/`, `mobile-app/`).
+- Work on an epic branch (`epic/<id>`). Work is saved locally after every reply and shared when the session ends. See `AGENTS.md`.
 - Put the epic id (for example `E12`) in file and folder names where BMad allows it, so work can be traced to its epic.
