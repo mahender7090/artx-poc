@@ -23,7 +23,7 @@ function setUser(name, role) {
 }
 
 function switchEpic(id) {
-  if (!L.EPIC_RE.test(id || '')) die(`Epic id "${id || ''}" is not valid. Use a form like E12, E12-store-finder or E12-S3-search (E0-<topic> for shared workspace files).`, 2);
+  if (!L.EPIC_RE.test(id || '')) die(`Epic id "${id || ''}" is not valid. Use a form like E12, E12-store-finder or E12-S3-search (E0-<topic> when there is no epic yet, or for shared workspace files).`, 2);
   const branch = `epic/${id}`;
   const cur = L.branchOf();
   if (cur === branch) { console.log(`Already on ${branch}`); return; }

@@ -14,7 +14,8 @@ const BASE = CFG.defaultBranch || 'main';
 const PROTECTED = CFG.protectedBranches || ['main', 'master'];
 const TOKEN = process.env.ARTX_GITHUB_TOKEN || '';
 const OFF = process.env.ARTX_GIT_AUTOSYNC === 'off';
-// Epic ids look like E12, E12-store-finder, E12-S3-search. E0-<topic> is for shared workspace files.
+// Epic ids look like E12, E12-store-finder, E12-S3-search. E0-<topic> means "no epic yet": discovery, PRD, UX,
+// architecture before the Product Owner slices epics, and shared workspace files.
 const EPIC_RE = /^E\d+(?:-[A-Za-z0-9]+)*$/;
 
 function redact(text) {

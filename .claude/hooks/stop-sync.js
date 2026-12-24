@@ -21,8 +21,8 @@ function main() {
     process.stdout.write(JSON.stringify({
       decision: 'block',
       reason:
-        'There are changes but no epic branch is chosen, so they cannot be shared later. Ask the user (plain language) which epic these belong to ' +
-        '(id like E12-store-finder; E0-<topic> for shared workspace files), then run: node .claude/hooks/workspace.js epic <id> and finish. Do not use git directly.',
+        'There are changes but no epic branch is chosen, so they cannot be shared later. Work out which epic these belong to (look in initiative-store/; ask the user only if unclear) ' +
+        '(id like E12-store-finder; E0-<topic> if no epic exists yet or for shared workspace files), then run: node .claude/hooks/workspace.js epic <id> and finish. Do not use git directly.',
     }));
   } else {
     L.emitMessage('Changes are NOT assigned to an epic yet, so they will not be shared.');

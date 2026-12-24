@@ -18,8 +18,10 @@ Each person uses the BMad agent for their role (`bmad-agent-po`, `-architect`, `
 
 - Read the session-start sync report first. If it has a WARNING, tell the user before doing anything else.
 - If the report says the person is **not registered**: ask their full name and role, run `node .claude/hooks/workspace.js set-user "<name>" "<role>"`.
-- **Before changing any file**, ask which epic the work belongs to and switch: `node .claude/hooks/workspace.js epic <id>`.
-  - Epic id: `E12`, `E12-store-finder`, `E12-S3-search`. For shared workspace files (`AGENTS.md`, `.claude/`, `_bmad/`) use `E0-<topic>`.
+- **Before changing any file**, choose the branch and switch: `node .claude/hooks/workspace.js epic <id>`. Look in `initiative-store/` for existing epics first.
+  - Existing epic: `E12`, `E12-store-finder`, `E12-S3-search` (story ids only appear for developers and testers, after the PO has sliced the epic).
+  - **No epic yet:** analysts, PMs, UX designers and architects usually work *before* the Product Owner creates epics, so they do not have an epic number. **Do not ask them for one.** Use `E0-<short-topic>`, for example `E0-store-finder-brief` or `E0-loyalty-architecture`. Use the same `E0-` form for shared workspace files (`AGENTS.md`, `.claude/`, `_bmad/`).
+  - Once the PO has created the epics, work that targets one (`prd-epic`, `ux-epic`, `arch-epic`, stories, code) uses that epic's real id.
   - Every branch is `epic/<id>`. There are no other branch types.
   - Put the epic id in file names and titles where possible. The hooks already do it for commits and PRs.
 - **When to share:** work stays as plain files during the session; it is committed, pushed and the pull request opened only when the session ends. When the user says they are done, run `node .claude/hooks/workspace.js share` and tell them "saved and shared with the team". If they just close the window, the next session shares it. Do not run `git commit`, `git push` or `gh` for routine saving.
@@ -47,7 +49,7 @@ Each person uses the BMad agent for their role (`bmad-agent-po`, `-architect`, `
 
 ## Changing AGENTS.md, hooks or `_bmad/`
 
-- These are shared by everyone. Never edit them on `main`. Use an `E0-<topic>` epic branch; the PR is reviewed by the facilitator.
+- These are shared by everyone. Never edit them on `main`. Use an `E0-<topic>` branch; the PR is reviewed by the facilitator.
 - Never hand-edit `.claude/skills/` or `_bmad/` (except `_bmad/custom/`); they are managed by `npx bmad-method update`. Project overrides go in `_bmad/custom/` via `bmad-customize`.
 
 ## Running and verifying

@@ -77,8 +77,10 @@ async function main() {
   }
 
   notes.push(
-    'BEFORE changing any file, make sure you are on an epic branch (epic/<id>). Ask the user which epic (id like E12-store-finder; ' +
-    'use E0-<topic> for shared workspace files such as AGENTS.md, hooks or _bmad), then run: node .claude/hooks/workspace.js epic <id>. ' +
+    'BEFORE changing any file, make sure you are on an epic branch (epic/<id>). Look in initiative-store/ for existing epics. ' +
+    'If the work belongs to an existing epic use its id (E12, E12-store-finder). Analysts, PMs, UX and architects often work BEFORE the Product Owner has created epics: ' +
+    'do not ask them for an epic number; use E0-<short-topic> (for example E0-store-finder-prd), also for shared workspace files such as AGENTS.md, hooks or _bmad. ' +
+    'Only ask the user if you cannot tell which applies. Then run: node .claude/hooks/workspace.js epic <id>. ' +
     'Work is committed locally after every reply. It is shared with the team (pushed, pull request opened) when the session ends, ' +
     'so when the user says they are done, run "node .claude/hooks/workspace.js share" and tell them it is saved and shared. ' +
     'Never mention git to non-technical users unless something fails.'

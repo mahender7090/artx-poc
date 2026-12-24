@@ -1,5 +1,3 @@
-# sdd
-
 ArtX proof of concept (POC), built with the BMad Method. Single (mono) repo. You do not need to know git: the AI agent and the hooks in this repo handle it for you.
 
 ## Contents
@@ -13,14 +11,21 @@ ArtX proof of concept (POC), built with the BMad Method. Single (mono) repo. You
 
 ## Quick start (everyone)
 
-1. Open a terminal in the project folder and start Claude Code (`claude`).
+Non-technical roles use **Claude Desktop**; developers may use Desktop or a terminal (`claude`). It works the same way.
+
+1. Open **Claude Desktop**, go to the **Code** tab and start a new session in this project folder. Do this for every new piece of work.
 2. **First time only:** the AI asks for your **full name and role**. Answer in plain words.
-3. The AI asks **which epic** you are working on (an id like `E12` or `E12-store-finder`). Tell it. If you are not sure, ask your Product Owner. For changes to shared files (`AGENTS.md`, `.claude/`, `_bmad/`) the AI uses `E0-<topic>`.
-4. Start your BMad agent by typing its name, for example `/bmad-agent-po`, then describe what you want in normal language.
-5. When you are finished, say **"I'm done, share my work"**. The AI saves it, pushes it to GitHub and opens a review request (a pull request) for the facilitator. Then end the session with `/exit`.
+3. The AI picks the **branch** for your work. You do not need an epic number:
+   - **Analyst, Product Manager, UX Designer, Architect:** you usually work *before* the Product Owner has created epics and stories, so no numbers exist yet. The AI files your work under `E0-<topic>`, for example `E0-store-finder-brief`. Just tell it the topic.
+   - **Once epics exist** (after the Product Owner has sliced them): work on a specific epic uses its real id, for example `E12-store-finder`. The AI finds it in `initiative-store/`, or asks you.
+   - **Product Owner:** you create the epic ids. The AI uses your epic's id for your work.
+   - **Developer, Tester:** you work on an epic or story that already has an id (for example `E12`, story `E12-S3`).
+   - Changes to shared files (`AGENTS.md`, `.claude/`, `_bmad/`) also use `E0-<topic>`.
+4. Start your BMad agent: type `/` and pick it (for example `/bmad-agent-po`), or just say "talk to Sofia". Then describe what you want in normal language.
+5. When you are finished, say **"I'm done, share my work"**. The AI saves it, shares it with the team on GitHub and opens a review request (a pull request) for the facilitator. Then you can close the session.
 
 Good to know:
-- Nothing is committed or pushed while you work. Your files are only saved to GitHub when you say you are done or end the session. If you close the window without doing either, the next session shares the leftovers automatically.
+- Nothing is committed or pushed while you work. Your work is shared only when you say you are done or the session ends. If you close the window without doing either, the next session shares the leftovers automatically.
 - You never type git commands. If the AI mentions a conflict or an error, stop and tell the facilitator.
 - Never paste passwords or access keys into the chat. Do not merge your own pull request.
 - Not sure what to do next? Type `/bmad` and ask "what should I do next?".
@@ -37,7 +42,7 @@ Good to know:
 | Developer | `/bmad-agent-dev` | Amelia | working code with tests |
 | Tester | `/bmad-agent-dev` (TEST) plus `/bmad-code-review` | Amelia | automated E2E/API tests, review findings |
 
-Typical order of work: **Analyst → Product Manager → UX and Architect → Product Owner → Developer → Tester**. Roles can work in parallel on different epics; each epic has its own branch.
+Typical order of work: **Analyst → Product Manager → UX and Architect → Product Owner → Developer → Tester**. Early roles work under `E0-<topic>` branches; from the Product Owner onwards, work is tied to real epic ids, and each epic has its own branch.
 
 ## Role guides
 
@@ -102,9 +107,9 @@ There is no separate tester agent. Testers use:
 
 ## Facilitator setup
 
-**Per participant:** Git for Windows, Node 18+ and Claude Code.
+**Per participant:** Git for Windows, Node 18+ and Claude Desktop (Code tab) or Claude Code in a terminal.
 
-**Access key.** Create a fine-grained GitHub PAT for this repo with Contents and Pull requests read/write and a short expiry. Give it to each participant out-of-band and never commit it. They run `setx ARTX_GITHUB_TOKEN "<key>"` once and restart Claude Code.
+**Access key.** Create a fine-grained GitHub PAT for this repo with Contents and Pull requests read/write and a short expiry. Give it to each participant out-of-band and never commit it. They run `setx ARTX_GITHUB_TOKEN "<key>"` once (in Command Prompt or PowerShell) and restart Claude Desktop.
 
 **Recommended:** turn on branch protection for `main` (require a pull request) so the hooks' guardrails are backed by GitHub itself. You review and merge the pull requests; participants never merge.
 
