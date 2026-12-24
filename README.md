@@ -12,15 +12,9 @@ ArtX proof of concept (POC), built with the BMad Method. Single (mono) repo. You
 
 ## Set up your PC (once)
 
-Do these steps in order. You only need this README.
+Your facilitator has already installed the tools and set your access key. Do these steps in order. You only need this README.
 
-1. **Access key (done by the facilitator, first).** The facilitator gives you a secret access key and sets it on your PC as the environment variable `ARTX_GITHUB_TOKEN`. Do not type, paste or share the key yourself, and never put it in a chat or a file. If you are setting it up yourself, the facilitator tells you the exact command (see [Facilitator setup](#facilitator-setup)).
-2. **Install three free tools** (ask IT if you cannot install software):
-   - [Git for Windows](https://git-scm.com/download/win) (accept the defaults)
-   - [Node.js](https://nodejs.org) version 18 or newer, "LTS" (accept the defaults)
-   - Claude Desktop, signed in with your company account
-3. **Restart your PC** (or at least sign out and in) so the access key and the tools are picked up.
-4. **Download the project.** Press the Windows key, type `cmd`, press Enter, then run these two commands:
+1. **Download the project.** Press the Windows key, type `cmd`, press Enter, then run these two commands:
 
    ```
    cd %USERPROFILE%
@@ -28,8 +22,8 @@ Do these steps in order. You only need this README.
    ```
 
    This creates the folder `artx-poc` inside your user folder (for example `C:\Users\yourname\artx-poc`). You only do this once.
-5. **Open the project in Claude Desktop:** open Claude Desktop, go to the **Code** tab, choose **New session** and select the `artx-poc` folder. If it asks whether you trust the folder, choose **Yes**.
-6. **Check the setup.** In the new session, the AI should greet you and ask for your full name and role. If it says the access key is missing, tell the facilitator and do not continue.
+2. **Open the project in Claude Desktop:** open Claude Desktop, go to the **Code** tab, choose **New session** and select the `artx-poc` folder. If it asks whether you trust the folder, choose **Yes**.
+3. **Check the setup.** In the new session, the AI should greet you and ask for your full name and role. If it says the access key is missing, tell the facilitator and do not continue.
 
 From now on, follow the [Quick start](#quick-start-every-session) each time you work.
 
