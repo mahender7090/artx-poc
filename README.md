@@ -2,18 +2,42 @@ ArtX proof of concept (POC), built with the BMad Method. Single (mono) repo. You
 
 ## Contents
 
-- [Quick start (everyone)](#quick-start-everyone)
+- [Set up your PC (once)](#set-up-your-pc-once)
+- [Quick start (every session)](#quick-start-every-session)
 - [Which BMad agent do I use?](#which-bmad-agent-do-i-use)
 - [Role guides](#role-guides): [Analyst](#analyst--mary) · [Product Manager](#product-manager--john) · [UX Designer](#ux-designer--sally) · [Architect](#architect--winston) · [Product Owner](#product-owner--sofia) · [Developer](#developer--amelia) · [Tester](#tester--amelia--reviews)
 - [Where things live](#where-things-live)
 - [Facilitator setup](#facilitator-setup)
 - [How the hooks hide git](#how-the-hooks-hide-git)
 
-## Quick start (everyone)
+## Set up your PC (once)
+
+Do these steps in order. You only need this README.
+
+1. **Access key (done by the facilitator, first).** The facilitator gives you a secret access key and sets it on your PC as the environment variable `ARTX_GITHUB_TOKEN`. Do not type, paste or share the key yourself, and never put it in a chat or a file. If you are setting it up yourself, the facilitator tells you the exact command (see [Facilitator setup](#facilitator-setup)).
+2. **Install three free tools** (ask IT if you cannot install software):
+   - [Git for Windows](https://git-scm.com/download/win) (accept the defaults)
+   - [Node.js](https://nodejs.org) version 18 or newer, "LTS" (accept the defaults)
+   - Claude Desktop, signed in with your company account
+3. **Restart your PC** (or at least sign out and in) so the access key and the tools are picked up.
+4. **Download the project.** Press the Windows key, type `cmd`, press Enter, then run these two commands:
+
+   ```
+   cd %USERPROFILE%
+   git clone https://github.com/mahender7090/artx-poc.git
+   ```
+
+   This creates the folder `artx-poc` inside your user folder (for example `C:\Users\yourname\artx-poc`). You only do this once.
+5. **Open the project in Claude Desktop:** open Claude Desktop, go to the **Code** tab, choose **New session** and select the `artx-poc` folder. If it asks whether you trust the folder, choose **Yes**.
+6. **Check the setup.** In the new session, the AI should greet you and ask for your full name and role. If it says the access key is missing, tell the facilitator and do not continue.
+
+From now on, follow the [Quick start](#quick-start-every-session) each time you work.
+
+## Quick start (every session)
 
 Non-technical roles use **Claude Desktop**; developers may use Desktop or a terminal (`claude`). It works the same way.
 
-1. Open **Claude Desktop**, go to the **Code** tab and start a new session in this project folder. Do this for every new piece of work.
+1. Open **Claude Desktop**, go to the **Code** tab and start a new session in the `artx-poc` folder. Do this for every new piece of work.
 2. **First time only:** the AI asks for your **full name and role**. Answer in plain words.
 3. The AI picks the **branch** for your work. You do not need an epic number:
    - **Analyst, Product Manager, UX Designer, Architect:** you usually work *before* the Product Owner has created epics and stories, so no numbers exist yet. The AI files your work under `E0-<topic>`, for example `E0-store-finder-brief`. Just tell it the topic.
@@ -107,11 +131,19 @@ There is no separate tester agent. Testers use:
 
 ## Facilitator setup
 
-**Per participant:** Git for Windows, Node 18+ and Claude Desktop (Code tab) or Claude Code in a terminal.
+Do this **before** participants start, for every participant PC.
 
-**Access key.** Create a fine-grained GitHub PAT for this repo with Contents and Pull requests read/write and a short expiry. Give it to each participant out-of-band and never commit it. They run `setx ARTX_GITHUB_TOKEN "<key>"` once (in Command Prompt or PowerShell) and restart Claude Desktop.
+1. **Create the access key.** Create a fine-grained GitHub PAT for this repo with **Contents** and **Pull requests** read/write and a short expiry. Never commit it or put it in a chat or a file in this repo (GitHub revokes exposed keys automatically).
+2. **Set it on each PC** as a user environment variable. In Command Prompt on the participant's PC:
 
-**Recommended:** turn on branch protection for `main` (require a pull request) so the hooks' guardrails are backed by GitHub itself. You review and merge the pull requests; participants never merge.
+   ```
+   setx ARTX_GITHUB_TOKEN "<the key>"
+   ```
+
+   Then restart Claude Desktop (a restart of the PC is safest). To check it is set without showing it, in PowerShell: `if ($env:ARTX_GITHUB_TOKEN) { "set" } else { "MISSING" }`.
+3. **Check prerequisites:** Git for Windows, Node 18+ and Claude Desktop (Code tab), or Claude Code in a terminal for developers.
+4. **Branch protection (recommended):** turn it on for `main` (require a pull request) so the hooks' guardrails are backed by GitHub itself. You review and merge the pull requests; participants never merge.
+5. After the pilot, revoke the key.
 
 ## How the hooks hide git
 
