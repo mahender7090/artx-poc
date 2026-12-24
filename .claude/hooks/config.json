@@ -1,0 +1,6 @@
+{
+  "_comment": "Shared settings for the workspace hooks. This is a single (mono) repo: planning files in initiative-store/, code and tests in the component folders (bff/, backend/, mobile-app/). The ARTX_GITHUB_TOKEN needs access to this repo.",
+  "repoUrl": "https://github.com/mahender7090/artx-poc.git",
+  "defaultBranch": "main",
+  "protectedBranches": ["main", "master"]
+}
