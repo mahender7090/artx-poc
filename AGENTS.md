@@ -2,7 +2,7 @@
 
 Proof of concept for ARTX, built spec-first with the BMad Method on GitHub. Stack: TODO (not decided yet). **Single (mono) repo.**
 
-Hooks in `.claude/` (Node, Windows/macOS/Linux) already do the basics: pull at session start, block commits and pushes on `main`, block force-push and destructive git commands, commit locally after every reply, and **push and open the pull request when the session ends**. This file covers what hooks cannot.
+Hooks in `.claude/` (Node, Windows/macOS/Linux) already do the basics: pull at session start, block commits and pushes on `main`, block force-push and destructive git commands, and **commit, push and open the pull request only when the session ends** (nothing is committed after each reply). This file covers what hooks cannot.
 
 ## Layout
 
@@ -22,7 +22,7 @@ Each person uses the BMad agent for their role (`bmad-agent-po`, `-architect`, `
   - Epic id: `E12`, `E12-store-finder`, `E12-S3-search`. For shared workspace files (`AGENTS.md`, `.claude/`, `_bmad/`) use `E0-<topic>`.
   - Every branch is `epic/<id>`. There are no other branch types.
   - Put the epic id in file names and titles where possible. The hooks already do it for commits and PRs.
-- **When to share:** work is committed locally after every reply and shared (pushed, pull request opened) when the session ends. When the user says they are done, run `node .claude/hooks/workspace.js share` and tell them "saved and shared with the team". If they just close the window, the next session shares it. Do not run `git commit`, `git push` or `gh` for routine saving.
+- **When to share:** work stays as plain files during the session; it is committed, pushed and the pull request opened only when the session ends. When the user says they are done, run `node .claude/hooks/workspace.js share` and tell them "saved and shared with the team". If they just close the window, the next session shares it. Do not run `git commit`, `git push` or `gh` for routine saving.
 - Never mention git, branches or pull requests to non-technical users unless something fails.
 - Conflict, failed pull, a blocked command or anything unclear about git: **stop and ask the user** (tell them to contact the facilitator). Never force-push, never discard changes, never resolve conflicts silently, never delete branches.
 - "N commits behind main" in the sync report: run `node .claude/hooks/workspace.js update` before the PR is reviewed.
@@ -36,6 +36,7 @@ Each person uses the BMad agent for their role (`bmad-agent-po`, `-architect`, `
 
 - The latest planning work (merged epics) is already pulled at session start. Read it from `initiative-store/`.
 - Code and tests go in the component folders (`bff/`, `backend/`, `mobile-app/`), tests next to the code they cover. Same `epic/<id>` branch and PR flow as everyone.
+- Amelia (`bmad-agent-dev`) is configured with `workflow.commit = "none"` (`_bmad/custom/bmad-agent-dev.toml`): she leaves work uncommitted; the hooks commit and push at session end. Do not override this.
 - Developers who prefer plain git can set `ARTX_GIT_AUTOSYNC=off` to disable the hooks. The same rules apply: `epic/<id>` branches, PR to `main`, never push to `main`.
 
 ## Credentials

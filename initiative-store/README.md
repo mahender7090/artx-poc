@@ -15,5 +15,5 @@ BMad creates the structure as people work (`program-*/`, `initiative-*/`, `epic-
 
 ## Rules
 - **Code and tests do not go here.** This is a single (mono) repo: code and tests live in the component folders at the repo root (`bff/`, `backend/`, `mobile-app/`).
-- Work on an epic branch (`epic/<id>`). Work is saved locally after every reply and shared when the session ends. See `AGENTS.md`.
+- Work on an epic branch (`epic/<id>`). Work stays as plain files during the session and is committed and shared only when the session ends. See `AGENTS.md`.
 - Put the epic id (for example `E12`) in file and folder names where BMad allows it, so work can be traced to its epic.

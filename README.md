@@ -1,6 +1,104 @@
 # sdd
 
-ArtX proof of concept (POC), built with the BMad Method. Single (mono) repo.
+ArtX proof of concept (POC), built with the BMad Method. Single (mono) repo. You do not need to know git: the AI agent and the hooks in this repo handle it for you.
+
+## Contents
+
+- [Quick start (everyone)](#quick-start-everyone)
+- [Which BMad agent do I use?](#which-bmad-agent-do-i-use)
+- [Role guides](#role-guides): [Analyst](#analyst--mary) · [Product Manager](#product-manager--john) · [UX Designer](#ux-designer--sally) · [Architect](#architect--winston) · [Product Owner](#product-owner--sofia) · [Developer](#developer--amelia) · [Tester](#tester--amelia--reviews)
+- [Where things live](#where-things-live)
+- [Facilitator setup](#facilitator-setup)
+- [How the hooks hide git](#how-the-hooks-hide-git)
+
+## Quick start (everyone)
+
+1. Open a terminal in the project folder and start Claude Code (`claude`).
+2. **First time only:** the AI asks for your **full name and role**. Answer in plain words.
+3. The AI asks **which epic** you are working on (an id like `E12` or `E12-store-finder`). Tell it. If you are not sure, ask your Product Owner. For changes to shared files (`AGENTS.md`, `.claude/`, `_bmad/`) the AI uses `E0-<topic>`.
+4. Start your BMad agent by typing its name, for example `/bmad-agent-po`, then describe what you want in normal language.
+5. When you are finished, say **"I'm done, share my work"**. The AI saves it, pushes it to GitHub and opens a review request (a pull request) for the facilitator. Then end the session with `/exit`.
+
+Good to know:
+- Nothing is committed or pushed while you work. Your files are only saved to GitHub when you say you are done or end the session. If you close the window without doing either, the next session shares the leftovers automatically.
+- You never type git commands. If the AI mentions a conflict or an error, stop and tell the facilitator.
+- Never paste passwords or access keys into the chat. Do not merge your own pull request.
+- Not sure what to do next? Type `/bmad` and ask "what should I do next?".
+
+## Which BMad agent do I use?
+
+| Role | Agent (type this) | Name | Main output |
+|---|---|---|---|
+| Business Analyst | `/bmad-agent-analyst` | Mary | briefs, research, business requirements |
+| Product Manager | `/bmad-agent-pm` | John | PRDs, epic requirements, pitches |
+| UX Designer | `/bmad-agent-ux-designer` | Sally | UX design, `DESIGN.md`, `EXPERIENCE.md` |
+| Architect (SA / ITA) | `/bmad-agent-architect` | Winston | architecture, epic tech design, ADRs |
+| Product Owner | `/bmad-agent-po` | Sofia | initiatives, epics, stories, backlog |
+| Developer | `/bmad-agent-dev` | Amelia | working code with tests |
+| Tester | `/bmad-agent-dev` (TEST) plus `/bmad-code-review` | Amelia | automated E2E/API tests, review findings |
+
+Typical order of work: **Analyst → Product Manager → UX and Architect → Product Owner → Developer → Tester**. Roles can work in parallel on different epics; each epic has its own branch.
+
+## Role guides
+
+Say your goals in plain language. The example prompts below are starting points, not exact commands.
+
+### Analyst — Mary
+**Agent:** `/bmad-agent-analyst`. **Writes to:** `initiative-store/`.
+- Use it to: research the market or competitors, analyse a problem, write a short brief on whether and why to build something, state business requirements.
+- Try: "Research how competitors handle store finders", "Write a brief for a loyalty-points feature", "Review this business case".
+- Hand over to: Product Manager (brief → PRD) or Product Owner (brief → epics).
+- Helpful extras: `/bmad-deep-recon` for cited research, `/bmad-distill` to turn a transcript or long document into notes.
+
+### Product Manager — John
+**Agent:** `/bmad-agent-pm`. **Writes to:** `initiative-store/`.
+- Use it to: write a PRD (program, product or epic level), requirements, a pitch, a prototype plan or a launch plan.
+- Try: "Create a PRD for the store finder", "Write the PRD for epic E12", "Review this PRD".
+- Skip it for a single small story; go to the Product Owner or Developer instead.
+- Hand over to: Product Owner (slices the PRD) and, for design and technical decisions, UX and Architect.
+
+### UX Designer — Sally
+**Agent:** `/bmad-agent-ux-designer`. **Writes to:** `initiative-store/`.
+- Use it to: define the user experience for an epic, create `DESIGN.md` / `EXPERIENCE.md`, explore visual directions, design a landing page, or audit an existing UI. Skip it when the epic has no UI.
+- Try: "Design the UX for epic E12", "Create a design system for the app", "Audit this screen".
+- Hand over to: Product Owner and Developer, who read your documents when refining and building.
+
+### Architect — Winston
+**Agent:** `/bmad-agent-architect` (for SA and ITA). **Writes to:** `initiative-store/`.
+- Use it to: create the architecture, an epic tech design, RFCs and decision records, tech or build-vs-buy evaluations, API design, security and production-readiness reviews.
+- Try: "Create the architecture for the ARTX platform", "Write the tech design for epic E12", "Record a decision: REST vs GraphQL", "Do a security review of this design".
+- Hand over to: Product Owner (shapes stories) and Developer (implements to your design).
+
+### Product Owner — Sofia
+**Agent:** `/bmad-agent-po`. **Writes to:** `initiative-store/` (the ticket tree of programs, initiatives, epics, stories and `backlog/`).
+- Use it to: turn any input (idea, brief, PRD, notes) into an initiative or epic, slice it into epics and stories, refine stories with acceptance criteria, check what is ready, and replan when something changes.
+- Try: "Create an initiative from this PRD", "Split this initiative into epics", "Refine the store-finder epic", "Plan the first epic's stories", "Refine story 1.2", "File a bug: ...", "What's ready?", "This changed, what now?".
+- First time only: say "Set up the ticket store". The store lives in `initiative-store/`.
+- Hand over to: Developer ("build story 1.2").
+
+### Developer — Amelia
+**Agent:** `/bmad-agent-dev`. **Writes to:** the code folders `bff/`, `backend/`, `mobile-app/` (tests next to the code). Her build notes and result files stay with the ticket in `initiative-store/`.
+- Use it to: build a story or spec, fix bugs, refactor, simplify a change, address pull request comments.
+- Try: "Build story 1.2", "Orchestrate this epic", "Debug: the store search returns nothing for postcode 1000", "Refactor the search module".
+- Start a fresh chat for each story. The AI first switches you to the epic branch; the code and the ticket updates are shared together when you finish.
+- Amelia does not commit on her own in this workspace; the hooks commit and push when you finish. Developers who prefer plain git can set `ARTX_GIT_AUTOSYNC=off`; the rules still apply (`epic/<id>` branches, pull request to `main`, never push to `main`).
+
+### Tester — Amelia + reviews
+There is no separate tester agent. Testers use:
+- `/bmad-agent-dev` with **TEST**: writes black-box end-to-end, API and browser tests for features that already work. Try: "TEST the store finder: search by postcode, empty result, invalid input".
+- `/bmad-code-review`: review a branch or PR for defects, test gaps and security risks. Try: "Review this branch at high depth".
+- `/bmad-review`: review a document (PRD, story, design) for gaps and contradictions. Only use it when you want a review.
+- Read the acceptance criteria in the story under `initiative-store/` first, and test against those. Report a defect by telling the Product Owner agent: "File a bug: ...".
+- Tests go in the code folder next to the code they cover.
+
+## Where things live
+
+| What | Where |
+|---|---|
+| Everything BMad produces except code and tests (epics, stories, PRDs, architecture, UX) | `initiative-store/` |
+| Code and tests | `bff/`, `backend/`, `mobile-app/` (plain folders in this repo, created when needed) |
+| Framework and hooks | `_bmad/`, `.claude/` (do not edit by hand) |
+| Rules for the AI agent | `AGENTS.md` |
 
 ## Facilitator setup
 
@@ -8,17 +106,13 @@ ArtX proof of concept (POC), built with the BMad Method. Single (mono) repo.
 
 **Access key.** Create a fine-grained GitHub PAT for this repo with Contents and Pull requests read/write and a short expiry. Give it to each participant out-of-band and never commit it. They run `setx ARTX_GITHUB_TOKEN "<key>"` once and restart Claude Code.
 
-**Recommended:** turn on branch protection for `main` (require a pull request) so the hooks' guardrails are backed by GitHub itself.
+**Recommended:** turn on branch protection for `main` (require a pull request) so the hooks' guardrails are backed by GitHub itself. You review and merge the pull requests; participants never merge.
 
-## Layout
+## How the hooks hide git
 
-- `initiative-store/`: everything BMad produces except code and tests (epics, stories, PRDs, architecture, UX).
-- `bff/`, `backend/`, `mobile-app/`: code and tests, as plain folders in this repo (created when needed).
-- `_bmad/`, `.claude/`: framework and hooks. Rules for the AI agent are in `AGENTS.md`.
-
-## How the hooks hide git from participants
+Scripts in `.claude/hooks/` (Node, work on Windows) do this for participants:
 
 - **Session start:** pulls the latest `main` work (fast-forward only), reports problems, and shares any work left over from a session that ended abruptly.
 - **Before any git command:** blocks commits and pushes on `main`, force-push, branch deletion and other destructive commands.
-- **After each reply:** a local commit on the person's `epic/<id>` branch. Nothing is pushed.
-- **Session end** (or when the agent runs `workspace.js share` because the user says they are done): pushes the branch and opens or updates the pull request. You review and merge.
+- **After each reply:** nothing is committed or pushed. It only makes sure changes are not left on `main` without an epic.
+- **Session end** (or when the agent runs `workspace.js share` because the user says they are done): commits on `epic/<id>`, pushes, and opens or updates the pull request.

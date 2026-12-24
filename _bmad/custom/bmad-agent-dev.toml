@@ -1,0 +1,3 @@
+# The workspace hooks commit and push when the session ends; Amelia must not commit on her own.
+[workflow]
+commit = "none"
