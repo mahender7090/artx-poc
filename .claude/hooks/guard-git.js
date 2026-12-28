@@ -55,7 +55,7 @@ function check(cmd, startCwd) {
 
     // 1. No history-writing commands on a protected branch.
     if (['commit', 'push', 'merge', 'rebase', 'cherry-pick', 'revert', 'am'].includes(sub) && L.isProtected(branch)) {
-      block(`you are on '${branch}'. Switch to your epic branch first: node .claude/hooks/workspace.js epic <id> [repo ...] (ask the user which epic). Normally you do not need git at all; saving is automatic.`);
+      block(`you are on '${branch}', which nobody may change. Saving is automatic: do not commit or push yourself. Run node .claude/hooks/workspace.js share when the user is done.`);
     }
 
     if (sub === 'push') {
@@ -68,7 +68,7 @@ function check(cmd, startCwd) {
       }
       for (const p of L.PROTECTED) {
         if (args.some((a) => a === p || a.endsWith(`:${p}`) || a === `refs/heads/${p}`)) {
-          block(`pushing to '${p}' is not allowed. Work on your epic branch; the pull request is opened automatically when the session ends.`);
+          block(`pushing to '${p}' is not allowed. Your work is pushed to your own branch automatically when the session ends.`);
         }
       }
     }
