@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * SessionEnd hook: share the work. Commit leftovers, push epic/<id>, open or update the pull request.
+ * SessionEnd hook: share the work. Commit leftovers and push the person's own branch (feature/<team>/<user>). No pull request.
  * Best effort: if the window is closed abruptly this may not run; the next session start catches up
  * (session-start.js), and the agent can also run "workspace.js share" on request.
  */
