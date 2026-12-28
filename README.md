@@ -1,4 +1,4 @@
-ArtX proof of concept (POC), built with the BMad Method. Single (mono) repo. You do not need to know git: the AI agent and the hooks in this repo handle it for you.
+ArtX proof of concept (POC), built with the BMad Method (push test). Single (mono) repo. You do not need to know git: the AI agent and the hooks in this repo handle it for you.
 
 ## Contents
 
