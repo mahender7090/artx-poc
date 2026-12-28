@@ -1,0 +1,34 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Recipe",
+  "@id": "urn:xtra:mealplanner:fixture:libelle-lekker-90338",
+  "name": "Camembertkroketjes",
+  "inLanguage": "nl-BE",
+  "recipeCategory": "Hapje",
+  "isBasedOn": "https://www.libelle-lekker.be/bekijk-recept/90338/camembertkroketjes-1",
+  "recipeYield": "4 personen",
+  "recipeIngredient": [
+    "1/2 camembert",
+    "1 ei",
+    "2 el bloem",
+    "6 el panko",
+    "200 ml veenbessencompote"
+  ],
+  "recipeInstructions": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "Snij de kaas in vier stukken en koel ze 30 minuten in de diepvries."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "Wentel de stukken in bloem, losgeklopt ei en panko."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "Bak ongeveer 5 minuten in de airfryer op 200 graden en serveer met warme compote."
+    }
+  ]
+}

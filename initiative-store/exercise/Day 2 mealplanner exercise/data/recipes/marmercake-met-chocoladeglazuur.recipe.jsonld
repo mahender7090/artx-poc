@@ -1,0 +1,38 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Recipe",
+  "@id": "urn:xtra:mealplanner:fixture:libelle-lekker-14473",
+  "name": "Marmercake met chocoladeglazuur",
+  "inLanguage": "nl-BE",
+  "recipeCategory": "Dessert",
+  "isBasedOn": "https://www.libelle-lekker.be/bekijk-recept/14473/marmercake-met-chocoladeglazuur-1",
+  "recipeYield": "10 personen",
+  "recipeIngredient": [
+    "200 g boter plus extra voor de vorm",
+    "200 g suiker",
+    "2 zakjes vanillesuiker",
+    "4 eieren",
+    "250 g zelfrijzende bloem plus extra voor de vorm",
+    "3 el cacaopoeder",
+    "3 el lauwe melk",
+    "150 g fondantchocolade met 60% cacao",
+    "1 el boter voor het glazuur"
+  ],
+  "recipeInstructions": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "Maak het beslag en meng een derde ervan met cacao opgelost in melk."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "Giet beide beslagen in een tulbandvorm en trek er een vork door. Bak 50 tot 60 minuten op 180 graden."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "Laat afkoelen en giet het glazuur van gesmolten chocolade en boter over de cake."
+    }
+  ]
+}

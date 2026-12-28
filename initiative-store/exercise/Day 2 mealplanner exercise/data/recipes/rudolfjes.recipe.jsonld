@@ -1,0 +1,35 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Recipe",
+  "@id": "urn:xtra:mealplanner:fixture:libelle-lekker-75380",
+  "name": "Rudolfjes",
+  "inLanguage": "nl-BE",
+  "recipeCategory": "Dessert",
+  "isBasedOn": "https://www.libelle-lekker.be/bekijk-recept/75380/rudolfjes-1",
+  "recipeYield": "25 stuks",
+  "recipeIngredient": [
+    "225 g boter",
+    "175 g suiker",
+    "1 ei",
+    "300 g zelfrijzende bloem",
+    "150 g pure chocolade",
+    "rode snoepjes"
+  ],
+  "recipeInstructions": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "Maak het koekjesdeeg en koel het 30 minuten."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "Steek rondjes uit het uitgerolde deeg, bak 12 tot 15 minuten op 180 graden en laat afkoelen."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "Teken ogen en een gewei met gesmolten chocolade en plak een rood snoepje als neus."
+    }
+  ]
+}

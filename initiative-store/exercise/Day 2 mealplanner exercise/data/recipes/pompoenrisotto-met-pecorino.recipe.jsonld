@@ -1,0 +1,42 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Recipe",
+  "@id": "urn:xtra:mealplanner:fixture:libelle-lekker-1991",
+  "name": "Pompoenrisotto met pecorino",
+  "inLanguage": "nl-BE",
+  "recipeCategory": "Hoofdgerecht",
+  "isBasedOn": "https://www.libelle-lekker.be/bekijk-recept/1991/pompoenrisotto-met-pecorino-1",
+  "recipeYield": "4 personen",
+  "recipeIngredient": [
+    "300 g arborio- of carnarolirijst",
+    "400 g hokkaidopompoen",
+    "2 el geraspte pecorino",
+    "1 el mascarpone",
+    "1 l groentebouillon",
+    "15 cl witte wijn",
+    "20 g boter",
+    "pompoenpitolie",
+    "4 el extra vierge olijfolie",
+    "1 sjalot",
+    "nootmuskaat",
+    "peper",
+    "zeezout"
+  ],
+  "recipeInstructions": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "Fruit sjalot en rijst, blus met wijn en voeg warme bouillon geleidelijk toe."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "Roer pecorino en mascarpone door de gare rijst en laat kort rusten."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "Bak de pompoenblokjes apart en serveer ze op de risotto met nootmuskaat en pompoenpitolie."
+    }
+  ]
+}

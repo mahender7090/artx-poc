@@ -1,0 +1,52 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Recipe",
+  "@id": "urn:xtra:mealplanner:fixture:libelle-lekker-82250",
+  "name": "Lamsschenkel met kruidenrisotto",
+  "inLanguage": "nl-BE",
+  "recipeCategory": "Hoofdgerecht",
+  "isBasedOn": "https://www.libelle-lekker.be/bekijk-recept/82250/lamsschenkel-met-kruidenrisotto-1",
+  "recipeYield": "4 personen",
+  "recipeIngredient": [
+    "4 lamsschenkels",
+    "4 wortelen",
+    "2 stengels selder",
+    "5 tomaten",
+    "1 grote ui",
+    "2 teentjes knoflook",
+    "2 laurierblaadjes",
+    "2 takjes tijm",
+    "1 takje rozemarijn",
+    "400 g tomatenblokjes uit blik",
+    "300 ml witte wijn",
+    "400 ml kalfsfond",
+    "boter",
+    "200 g risottorijst",
+    "1 sjalot",
+    "1 teentje knoflook voor de risotto",
+    "1 el munt",
+    "3 el bladpeterselie",
+    "1/2 kl geraspte citroenschil",
+    "1 takje tijm voor de risotto",
+    "80 g geraspte parmezaan",
+    "500 ml kippenbouillon",
+    "olijfolie"
+  ],
+  "recipeInstructions": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "Kleur de schenkels in boter en laat zacht garen met groenten, tomaat, kruiden, wijn en fond."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "Fruit sjalot, knoflook, tijm en rijst in olie. Voeg de kippenbouillon geleidelijk toe."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "Roer kruiden, citroenrasp en parmezaan door de risotto en serveer met de schenkels."
+    }
+  ]
+}

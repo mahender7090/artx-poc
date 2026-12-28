@@ -1,0 +1,43 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Recipe",
+  "@id": "urn:xtra:mealplanner:fixture:libelle-lekker-91546",
+  "name": "Groentetaartje met drie kazen en tomatenchutney",
+  "inLanguage": "nl-BE",
+  "recipeCategory": "Voorgerecht",
+  "isBasedOn": "https://www.libelle-lekker.be/bekijk-recept/91546/groentetaartje-met-drie-kazen-en-tomatenchutney",
+  "recipeYield": "4 personen",
+  "recipeIngredient": [
+    "8 vierkante vellen bladerdeeg",
+    "500 g uitgelekte gegrilde groenten",
+    "120 g ricotta",
+    "20 g geraspte parmezaan",
+    "80 g zachte geitenkaas",
+    "1 kl geraspte citroenschil",
+    "1 handje bloedzuring of kervel",
+    "1 ei",
+    "peper en zout",
+    "250 g tomatenblokjes uit blik",
+    "125 g rode ui",
+    "1 rode chilipeper",
+    "40 ml rodewijnazijn",
+    "70 g bruine suiker"
+  ],
+  "recipeInstructions": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "Laat tomaat, ui, chili, azijn en suiker ongeveer 40 minuten inkoken en mix kort."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "Vul het deeg met de kazen, citroenrasp en groenten. Dek af met ingesneden bladerdeeg en bestrijk met ei."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "Bak 25 minuten op 200 graden en serveer met chutney en bloedzuring."
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Recipe",
+  "@id": "urn:xtra:mealplanner:fixture:libelle-lekker-87793",
+  "name": "Sneeuwmuffins met witte chocolade en kokos",
+  "inLanguage": "nl-BE",
+  "recipeCategory": "Dessert",
+  "isBasedOn": "https://www.libelle-lekker.be/bekijk-recept/87793/sneeuwmuffins-met-witte-chocolade-en-kokos",
+  "recipeYield": "6 stuks",
+  "recipeIngredient": [
+    "190 g zelfrijzende bloem",
+    "1 snuifje zout",
+    "3 eieren",
+    "180 g gesmolten boter",
+    "120 g suiker",
+    "1 el vanille-extract voor het beslag",
+    "2 el kokospoeder",
+    "1 el suikerdecoratie",
+    "100 g witte chocolade",
+    "100 g boter voor de frosting",
+    "100 g poedersuiker",
+    "150 g roomkaas",
+    "1 kl vanille-extract voor de frosting"
+  ],
+  "recipeInstructions": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "Verdeel het muffinbeslag over zes vormpjes en bak ongeveer 30 minuten."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "Meng gesmolten witte chocolade met romig geklopte boter en poedersuiker. Voeg roomkaas en vanille toe."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "Spuit de frosting op de muffins en werk af met kokos en decoratie."
+    }
+  ]
+}

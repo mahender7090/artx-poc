@@ -1,0 +1,44 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Recipe",
+  "@id": "urn:xtra:mealplanner:fixture:libelle-lekker-17304",
+  "name": "Sint-jakobsvrucht met vichyssoise van waterkers",
+  "inLanguage": "nl-BE",
+  "recipeCategory": "Hapje",
+  "isBasedOn": "https://www.libelle-lekker.be/bekijk-recept/17304/sint-jakobsvrucht-met-vichyssoise-van-waterkers",
+  "recipeYield": "6 personen",
+  "recipeIngredient": [
+    "6 sint-jakobsvruchten",
+    "2 bosjes waterkers",
+    "1 preiwit",
+    "1 aardappel",
+    "1 el gehakte bladpeterselie",
+    "1 el gehakte munt",
+    "1 el citroensap",
+    "100 ml room",
+    "1 blokje kippenbouillon",
+    "30 g hazelnoten",
+    "boter",
+    "peper",
+    "zout",
+    "500 ml water",
+    "olijfolie"
+  ],
+  "recipeInstructions": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "Blancheer de waterkers en houd wat apart."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "Fruit prei en aardappel in boter en laat 20 minuten garen met water en bouillon. Mix met waterkers en room en voeg peterselie toe."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "Bak de sint-jakobsvruchten kort en serveer op de soep met een topping van geroosterde hazelnoten, munt, olie en citroen."
+    }
+  ]
+}

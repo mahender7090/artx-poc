@@ -1,0 +1,47 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Recipe",
+  "@id": "urn:xtra:mealplanner:fixture:libelle-lekker-79605",
+  "name": "Hindestoofpot met vijgen en chocolade",
+  "inLanguage": "nl-BE",
+  "recipeCategory": "Hoofdgerecht",
+  "isBasedOn": "https://www.libelle-lekker.be/bekijk-recept/79605/hindestoofpot-met-vijgen-en-chocolade-1",
+  "recipeYield": "4 personen",
+  "recipeIngredient": [
+    "800 g hindestoofvlees",
+    "1 ui",
+    "2 teentjes knoflook",
+    "2 wortelen",
+    "2 stengels selder",
+    "1 kruidentuiltje",
+    "500 ml rode wijn",
+    "250 ml wildfond",
+    "50 g fondantchocolade",
+    "4 el rodewijnazijn",
+    "1/2 kl jeneverbessen",
+    "boter",
+    "peper en zout",
+    "4 verse vijgen",
+    "750 g schorseneren",
+    "250 g cantharellen",
+    "1 el balsamicoazijn",
+    "olijfolie"
+  ],
+  "recipeInstructions": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "Bereid het stoofvlees met groenten, kruiden, wijn en fond. Werk de saus af met donkere chocolade."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "Bak vijgen met balsamico in boter. Bak schorseneren en cantharellen apart."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "Serveer het stoofvlees met de garnituren."
+    }
+  ]
+}

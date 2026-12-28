@@ -1,0 +1,39 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Recipe",
+  "@id": "urn:xtra:mealplanner:fixture:libelle-lekker-78623",
+  "name": "Gevulde nestjes van geitenkaas en zalm",
+  "inLanguage": "nl-BE",
+  "recipeCategory": "Voorgerecht",
+  "isBasedOn": "https://www.libelle-lekker.be/bekijk-recept/78623/gevulde-nestjes-van-geitenkaas-en-zalm-1",
+  "recipeYield": "4 personen",
+  "recipeIngredient": [
+    "4 plakken bladerdeeg",
+    "100 g Romeinse sla of ijsbergsla",
+    "1 bol zachte geitenkaas",
+    "4 el bieslook",
+    "100 g gerookte zalm",
+    "50 g roomkaas",
+    "4 takjes dille",
+    "4 radijzen",
+    "cayennepeper",
+    "peper en zout"
+  ],
+  "recipeInstructions": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "Bak nestjes van bladerdeeg en laat ze afkoelen."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "Maak geitenkaasballetjes met bieslook en een zalmvulling met roomkaas en dille."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "Vul de nestjes met sla en de vullingen en werk af met radijs."
+    }
+  ]
+}

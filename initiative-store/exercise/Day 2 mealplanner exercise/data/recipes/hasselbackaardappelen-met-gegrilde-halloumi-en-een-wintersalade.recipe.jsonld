@@ -1,0 +1,42 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Recipe",
+  "@id": "urn:xtra:mealplanner:fixture:libelle-lekker-89068",
+  "name": "Hasselbackaardappelen met gegrilde halloumi en een wintersalade",
+  "inLanguage": "nl-BE",
+  "recipeCategory": "Hoofdgerecht",
+  "isBasedOn": "https://www.libelle-lekker.be/bekijk-recept/89068/hasselbackaardappelen-met-gegrilde-halloumi-en-een-wintersalade-1",
+  "recipeYield": "4 personen",
+  "recipeIngredient": [
+    "4 middelgrote vastkokende aardappelen",
+    "250 g halloumi",
+    "4 stronkjes witloof",
+    "4 stronkjes radicchio",
+    "1 bosje waterkers",
+    "4 takjes tijm",
+    "olijfolie",
+    "peper en zout",
+    "1 el citroensap",
+    "4 el yoghurt",
+    "1 el mayonaise",
+    "1 kl honing",
+    "1 kl kurkuma"
+  ],
+  "recipeInstructions": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "Kerf de aardappelen in, bestrijk met olie en rooster 45 minuten op 185 graden."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "Meng de dressing en schep die door witloof, radicchio en waterkers."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "Gril de halloumi en serveer met de aardappelen, salade en tijm."
+    }
+  ]
+}
