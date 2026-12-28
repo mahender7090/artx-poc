@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * SessionStart hook: put the person on their own branch (feature/<team>/<user>), share anything
+ * SessionStart hook: put the person on their work branch (feature/<team>/<user>), share anything
  * left over from a session that ended abruptly, and bring in the latest main plus the work of
  * their teammates. Always exits 0. What it prints becomes the agent's context.
  */
@@ -32,10 +32,10 @@ async function main() {
   }
 
   if (L.registered(id)) {
-    const own = L.ensureOwnBranch();
+    const own = L.ensureWorkBranch();
     if (!own.ok) {
       warn = true;
-      report.push(`WARNING could not switch to your branch ${L.ownBranch(id)} (${own.error})`);
+      report.push(`WARNING could not switch to your branch ${L.workBranch(id)} (${own.error})`);
     } else {
       if (own.switched) report.push(`OK      switched to your branch ${own.branch}`);
 
@@ -43,11 +43,6 @@ async function main() {
       if (L.TOKEN) {
         const caught = await share();
         if (caught) report.push(`CATCH-UP ${caught}`);
-      }
-
-      if (L.git(L.ROOT, ['rev-parse', '--abbrev-ref', '@{u}']).ok) {
-        const p = L.git(L.ROOT, ['pull', '--ff-only'], { auth: true });
-        if (!p.ok) { warn = true; report.push(`WARNING (${own.branch}) pull failed: ${p.err.split('\n').pop()}`); }
       }
 
       const sync = L.syncTeam();
@@ -73,17 +68,17 @@ async function main() {
     notes.push(
       'This person is not registered yet. Before anything else ask for their full name, their role (Product Owner, Analyst, Product Manager, UX Designer, Architect, Developer, Tester) ' +
       `and their team name.${teamHint} Then run: node .claude/hooks/workspace.js set-user "<full name>" "<role>" "<team>". ` +
-      'That creates their own branch feature/<team>/<user> automatically. Suggest the matching bmad agent for their role.'
+      'That puts them on the team branch automatically (the one the first teammate created, or a new one if they are first). If the script says several team branches exist, ask the user which one their team uses and rerun with it as the 4th argument. Suggest the matching bmad agent for their role.'
     );
   } else {
     notes.push(
-      `Contributor: ${id.name}${id.role ? ` (${id.role})` : ''}, team ${id.team}. Their own branch is ${L.ownBranch(id)}; you are already on it. ` +
+      `Contributor: ${id.name}${id.role ? ` (${id.role})` : ''}, team ${id.team}. Their working branch is ${L.workBranch(id)}; you are already on it. ` +
       'There is nothing to choose or switch. Never create or switch branches yourself.'
     );
   }
 
   notes.push(
-    'Work stays as plain files during the session. It is committed and pushed to the person\'s own branch only when the session ends, ' +
+    'Work stays as plain files during the session. It is committed and pushed to the person\'s work branch only when the session ends, ' +
     'so when the user says they are done, run "node .claude/hooks/workspace.js share" and tell them it is saved and shared with their team. ' +
     'To pick up teammates\' new work during a session run "node .claude/hooks/workspace.js update". ' +
     'There are no pull requests and nobody pushes to main. Never mention git to non-technical users unless something fails.'

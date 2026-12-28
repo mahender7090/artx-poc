@@ -32,16 +32,16 @@ From now on, follow the [Quick start](#quick-start-every-session) each time you 
 Non-technical roles use **Claude Desktop**; developers may use Desktop, an IDE with the Claude Code extension, or a terminal (`claude`). It works the same way.
 
 1. Open **Claude Desktop**, go to the **Code** tab and start a new session in the `artx-poc` folder.
-2. **First time only:** the AI asks for your **full name, role and team name**. Use the team name exactly as the facilitator gave it. The AI then creates **your own branch** automatically, named `feature/<team>/<you>` (for example `feature/team-1/jane-doe`). You never create or switch branches.
+2. **First time only:** the AI asks for your **full name, role and team name**. Use the team name exactly as the facilitator gave it. The AI then puts you on your **team's branch** automatically. The first person in a team creates it (named after them, for example `feature/team-1/jane-doe`); everyone else in the team joins and keeps working on the same branch. If you prefer a branch of your own, just tell the AI. You never create or switch branches.
 3. **The Product Owner goes first.**
    - **Product Owner:** copy the contents of the exercise zip into `initiative-store/exercise/`, start Sofia and create the initiative and epics. When finished, say "I'm done, share my work".
-   - **Everyone else:** start after the Product Owner has shared. Your session start brings the PO's work (and your other teammates' work) into your branch automatically. If the PO shares while your session is already open, say "get my teammates' latest work".
+   - **Everyone else:** start after the Product Owner has shared. Your session start brings the PO's work (and your other teammates' work) in automatically. If the PO shares while your session is already open, say "get my teammates' latest work".
 4. Start your BMad agent: type `/` and pick it (for example `/bmad-agent-analyst`), or just say "talk to Mary". Then describe what you want in normal language.
-5. When you are finished, say **"I'm done, share my work"**. The AI saves your work and shares it with your team. Teammates see it the next time they start a session or ask for the latest work. Then you can close the session.
+5. When you are finished, say **"I'm done, share my work"**. The AI saves your work and shares it with your team on the team's branch. Teammates see it the next time they start a session or ask for the latest work. Then you can close the session.
 
 Good to know:
 - Nothing is saved to GitHub while you work, only when you say you are done or the session ends. If you close the window without doing either, the next session shares the leftovers automatically.
-- Your team's work comes together through your branches. Other teams' work is never mixed in.
+- Your team works on one shared branch, so your work and your teammates' work come together automatically. If two people change the very same text, the AI tells you to ask the facilitator instead of overwriting anything. Other teams' work is never mixed in.
 - Nobody can change `main`, and there are no pull requests in this exercise.
 - You never type git commands. If the AI mentions a conflict or an error, stop and tell the facilitator.
 - Never paste passwords or access keys into the chat.
@@ -137,13 +137,13 @@ Do this **before** participants start, for every participant PC.
 3. **Check prerequisites:** Git for Windows, Node 18+ and Claude Desktop (Code tab), or an IDE with the Claude Code extension, or Claude Code in a terminal for developers.
 4. **Lock `main` with a GitHub ruleset** (Settings, Rules, Rulesets, New branch ruleset). Target the default branch, add **no bypass actors**, and enable "Restrict updates", "Restrict deletions" and "Block force pushes". The shared key can then never change `main`, even though it can push other branches. Because of this you must disable the ruleset yourself (as the owner, in the browser) when you want to update the starter kit on `main`.
 5. **Team names (optional):** list the allowed team names in `.claude/hooks/config.json` (`"teams": ["team-1", "team-2"]`, lowercase) so a typo cannot create a stray team. Give each team its exact name.
-6. After the exercise, revoke the key. To see a team's results, open its branches on GitHub (`feature/<team>/...`).
+6. After the exercise, revoke the key. To see a team's results, open its branch on GitHub (`feature/<team>/...`).
 
 ## How the hooks hide git
 
 Scripts in `.claude/hooks/` (Node, work on Windows) do this for participants:
 
-- **Session start:** puts the person on their own branch `feature/<team>/<user>`, shares leftovers from a session that ended abruptly, and merges in the latest `main` plus the other branches of the **same team** (conflicts are never forced; the AI is told to stop and ask).
+- **Session start:** puts the person on their team's branch `feature/<team>/<user>` (the first person creates it, teammates join it; an own branch is optional), shares leftovers from a session that ended abruptly, and merges in teammates' new commits, the latest `main` and any other branches of the **same team** (conflicts are never forced; the AI is told to stop and ask).
 - **Before any git command:** blocks commits and pushes on `main`, force-push, branch deletion and other destructive commands.
 - **While you work:** nothing is committed or pushed.
-- **Session end** (or when the agent runs `workspace.js share` because the user says they are done): commits and pushes the person's own branch. No pull request.
+- **Session end** (or when the agent runs `workspace.js share` because the user says they are done): commits, combines with teammates' commits on the same branch, and pushes it. No pull request.

@@ -1,7 +1,8 @@
 'use strict';
 /*
  * Shared helpers for the workspace hooks (Node 18+, cross-platform).
- * One repo for all teams. Each person works on their own branch feature/<team>/<user>.
+ * One repo for all teams. Each team works on a branch feature/<team>/<user>: usually the one the first
+ * person created (teammates join it), optionally each person's own.
  * Credentials: ARTX_GITHUB_TOKEN env var only. It is passed to git per command
  * and never written to disk, git config, a remote URL, or any output.
  */
@@ -60,12 +61,21 @@ function slug(name) {
 /** Who is working. Stored once in the repo's local git config. */
 function identity() {
   const get = (k) => { const r = git(ROOT, ['config', '--local', '--get', k]); return r.ok ? r.out : ''; };
-  return { name: get('artx.name'), role: get('artx.role'), team: get('artx.team') };
+  return { name: get('artx.name'), role: get('artx.role'), team: get('artx.team'), branch: get('artx.branch') };
 }
 
-const registered = (id = identity()) => !!(id.name && id.team);
 const teamBranchPrefix = (team) => `${PREFIX}/${slug(team)}/`;
-const ownBranch = (id = identity()) => `${teamBranchPrefix(id.team)}${slug(id.name)}`;
+/** The person's own default branch name: feature/<team>/<user>. */
+const defaultBranch = (id = identity()) => `${teamBranchPrefix(id.team)}${slug(id.name)}`;
+/** The branch the person works on: the team's shared branch they joined, or their own. */
+const workBranch = (id = identity()) => id.branch || defaultBranch(id);
+const registered = (id = identity()) => !!(id.name && id.team && id.branch);
+
+/** Branches of a team that exist on GitHub, e.g. feature/team-1/jane-doe. */
+function teamBranches(team) {
+  const r = git(ROOT, ['for-each-ref', '--format=%(refname:short)', `refs/remotes/origin/${teamBranchPrefix(team)}`]);
+  return r.out.split('\n').filter(Boolean).map((b) => b.replace(/^origin\//, ''));
+}
 
 function authorArgs() {
   const { name } = identity();
@@ -92,11 +102,11 @@ function ensureRepo() {
   return '';
 }
 
-/** Switch to the person's own branch (create it if needed). Uncommitted files travel along. */
-function ensureOwnBranch() {
+/** Switch to the person's work branch (create it if needed). Uncommitted files travel along. */
+function ensureWorkBranch() {
   const id = identity();
   if (!registered(id)) return { ok: false, error: 'not registered' };
-  const branch = ownBranch(id);
+  const branch = workBranch(id);
   const cur = branchOf();
   if (cur === branch) return { ok: true, branch, switched: false };
 
@@ -109,7 +119,7 @@ function ensureOwnBranch() {
 }
 
 /**
- * Bring in everyone else's work: the latest main, then the other branches of the SAME team.
+ * Bring in everyone else's work: new commits on the shared branch, the latest main, then the other branches of the SAME team.
  * Each merge that conflicts is aborted and reported; nothing is ever force-resolved.
  */
 function syncTeam() {
@@ -117,15 +127,16 @@ function syncTeam() {
   const notes = [];
   const merged = [];
   const branch = branchOf();
-  if (!registered(id) || branch !== ownBranch(id)) return { merged, notes };
+  if (!registered(id) || branch !== workBranch(id)) return { merged, notes };
 
   if (isDirty()) commitAll(`${id.name}: checkpoint before sync`);
 
+  // Own upstream first (teammates may share this branch), then main, then the team's other branches.
   const sources = [];
+  if (hasRef(`origin/${branch}`)) sources.push(`origin/${branch}`);
   if (hasRef(`origin/${BASE}`)) sources.push(`origin/${BASE}`);
-  const list = git(ROOT, ['for-each-ref', '--format=%(refname:short)', `refs/remotes/origin/${teamBranchPrefix(id.team)}`]);
-  for (const ref of list.out.split('\n').filter(Boolean)) {
-    if (ref !== `origin/${branch}`) sources.push(ref);
+  for (const b of teamBranches(id.team)) {
+    if (b !== branch) sources.push(`origin/${b}`);
   }
 
   for (const ref of sources) {
@@ -148,6 +159,6 @@ const emitMessage = (text) => process.stdout.write(JSON.stringify({ systemMessag
 module.exports = {
   ROOT, CFG, BASE, PROTECTED, PREFIX, TEAMS, TOKEN, OFF,
   redact, git, isRepo, branchOf, isDirty, hasRef, isProtected, count,
-  slug, identity, registered, ownBranch, teamBranchPrefix, authorArgs, commitAll,
-  ensureRepo, ensureOwnBranch, syncTeam, emitContext, emitMessage,
+  slug, identity, registered, workBranch, defaultBranch, teamBranches, teamBranchPrefix, authorArgs, commitAll,
+  ensureRepo, ensureWorkBranch, syncTeam, emitContext, emitMessage,
 };
